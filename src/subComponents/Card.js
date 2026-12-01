@@ -50,13 +50,14 @@ const Tag = styled.span`
 const Footer = styled.footer`
   display: flex;
   justify-content: space-between;
+  gap: 0.5rem;
 `;
 
 const Link = styled(NavLink)`
         background-color: ${(props) => props.theme.body};
         color: ${(props) => props.theme.text}; 
         text-decoration: none; 
-        padding: 0.5rem calc(2em + 2vw);
+        padding: 0.5rem calc(1em + 1vw);
         border-radius:  0 0 0 50px;
         font size: calc(1em + 0.5vw); 
 
@@ -66,6 +67,20 @@ const Link = styled(NavLink)`
 
         }
     `;
+
+// Projenin GitHub deposu: Visit ile aynı boyda, köşesi ters, içi boş (çerçeveli).
+const Git = styled.a`
+  border: 1px solid ${(props) => props.theme.body};
+  color: ${(props) => props.theme.body};
+  text-decoration: none;
+  padding: 0.5rem calc(1em + 1vw);
+  border-radius: 0 50px 0 0;
+
+  ${Box}:hover & {
+    border-color: ${(props) => props.theme.text};
+    color: ${(props) => props.theme.text};
+  }
+`;
 
 //Framer-motion Yapılandırması
 const Item = {
@@ -82,7 +97,7 @@ const Item = {
 };
 
 const Card = (props) => {
-  const { id, name, description, tags, demo } = props.data;
+  const { id, name, description, tags, demo, github } = props.data;
 
   return (
     <Box key={id} variants={Item}>
@@ -97,6 +112,11 @@ const Card = (props) => {
         <Link to={{ pathname: `${demo}` }} target="_blank">
           Visit
         </Link>
+        {github && (
+          <Git href={github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </Git>
+        )}
       </Footer>
     </Box>
   );
