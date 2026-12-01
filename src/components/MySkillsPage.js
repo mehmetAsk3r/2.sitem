@@ -410,7 +410,7 @@ const MySkillsPage = () => {
           )}
         </div>
 
-        <AnaTitle text="My Skills" top="80%" right="30%" />
+        <AnaTitle text="Yeteneklerim" top="80%" right="30%" />
       </Box>
 
       <AnimatePresence>

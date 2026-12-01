@@ -156,7 +156,7 @@ const AboutPage = () => {
           }
         </Main>
 
-        <AnaTitle text="About" top="10%" left="5%" />
+        <AnaTitle text="Hakkımda" top="10%" left="5%" />
       </Box>
     </ThemeProvider>
   )

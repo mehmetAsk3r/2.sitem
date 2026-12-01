@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { motion } from "framer-motion";
 import Me from "../assets/Images/MehmetAsker.png";
+import profile from "../content/profile.json";
 
 const Kutu = styled(motion.div)`
   position: absolute;
@@ -140,9 +141,9 @@ const Profil = () => {
     >
       <AltBox>
         <Text>
-          <h1>Hello!</h1>
-          <h3> I'm Mehmet Asker</h3>
-          <h6>On a journey of growth, learning, and entrepreneurship.</h6>
+          <h1>Merhaba!</h1>
+          <h3>Ben {profile.name}</h3>
+          <h6>{profile.tagline}</h6>
         </Text>
       </AltBox>
       <AltBox>

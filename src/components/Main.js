@@ -226,7 +226,7 @@ const Main = (props) => {
             height={click ? 120 : 200}
             fill="currentColor"
           />
-          <span>click here</span>
+          <span>tıkla</span>
         </Center>
 
         <Contact onClick={() => setContactOpen(true)}>
@@ -242,7 +242,7 @@ const Main = (props) => {
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
           >
-            Contact
+            İletişim
           </motion.h2>
         </Contact>
 
@@ -276,7 +276,7 @@ const Main = (props) => {
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
           >
-            Work
+            Projeler
           </motion.h2>
         </WORK>
 
@@ -294,7 +294,7 @@ const Main = (props) => {
               whileHover={{ scale: 1.2 }}
               whileTap={{ scale: 0.9 }}
             >
-              About
+              Hakkımda
             </motion.h2>
           </ABOUT>
 
@@ -311,7 +311,7 @@ const Main = (props) => {
               whileHover={{ scale: 1.2 }}
               whileTap={{ scale: 0.9 }}
             >
-              My Skills
+              Yeteneklerim
             </motion.h2>
           </Reference>
 
@@ -331,7 +331,7 @@ const Main = (props) => {
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
           >
-            About
+            Hakkımda
           </motion.h2>
         </ABOUT>
 
@@ -348,7 +348,7 @@ const Main = (props) => {
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
           >
-            My Skills
+            Yeteneklerim
           </motion.h2>
         </Reference>
       </Container>

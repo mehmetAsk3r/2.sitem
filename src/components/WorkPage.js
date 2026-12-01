@@ -132,7 +132,7 @@ const WorkPage = () => {
         <CasinoChip width={80} height={80} fill={DarkTheme.text}/>
         </Rotate>
 
-        <AnaTitle text="WORK" top='10%' right="20%" />
+        <AnaTitle text="PROJELER" top='10%' right="20%" />
       </Box>
 
       
