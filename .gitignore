@@ -25,3 +25,7 @@ bo-backend/out/
 
 # superpowers çalışma alanı
 .superpowers/
+
+# derleme çıktıları
+bo-backend/**/publish/
+bo-backend/out/

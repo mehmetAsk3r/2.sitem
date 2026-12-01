@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: MehmetAskerDB
       POSTGRES_USER: ma_admin
-      POSTGRES_PASSWORD: MehmetAsker2026!SecurePass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env içinde POSTGRES_PASSWORD gerekli}
     ports:
       - "5433:5432"
     volumes:
@@ -22,7 +22,7 @@ services:
     container_name: mehmetasker_pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@mehmetasker.com
-      PGADMIN_DEFAULT_PASSWORD: MehmetAskerAdmin2026!
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?.env içinde PGADMIN_PASSWORD gerekli}
     ports:
       - "5051:80"
     depends_on:
