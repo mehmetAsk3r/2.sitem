@@ -8,6 +8,7 @@ import CellComponent from '../subComponents/CellComponent';
 import AnaTitle from '../subComponents/AnaTitle';
 import uzayadami from '../assets/Images/spaceman.png';
 import { fetchAbout } from '../config/api';
+import profile from '../content/profile.json';
 
 const Box = styled.div`
   background-color: ${props => props.theme.body};
@@ -117,9 +118,9 @@ const Para = styled.p`
 `
 
 const FALLBACK = {
-  fullName: 'Mehmet Asker',
-  title: 'Agile Coach & Technical Mentor',
-  bio: "My journey has taken me through satellite technology, live casino operations, and multi-level marketing — each chapter teaching me something the next one needed.\n\nI build things on the web. I read, research, and surprise people with what I create. I believe anything crafted with both heart and mind can become a work of art.\n\nCurrently focused on front-end development, growing one project at a time.",
+  fullName: profile.name,
+  title: profile.jobTitle,
+  bio: profile.bio,
 }
 
 const AboutPage = () => {

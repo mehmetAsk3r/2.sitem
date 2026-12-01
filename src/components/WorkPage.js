@@ -11,7 +11,7 @@ import SocialIcons from '../subComponents/SocialIcons';
 import { CasinoChip } from './AllSvgs';
 import Card from '../subComponents/Card';
 import { fetchProjects } from '../config/api';
-import {Work} from "../data/WorkData"
+import Work from "../content/works.json"
 
 
 
@@ -91,7 +91,7 @@ const WorkPage = () => {
           })));
         }
       })
-      .catch(() => {}); // fallback: WorkData
+      .catch(() => {}); // fallback: src/content/works.json
   }, []);
 
   const ref = useRef(null)

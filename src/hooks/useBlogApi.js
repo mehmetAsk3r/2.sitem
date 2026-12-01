@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Blogs } from "../data/BlogData";
+import Blogs from "../content/blogs.json";
 import { fetchPosts, fetchPostById } from "../config/api";
 
 const mapPost = (p) => ({
