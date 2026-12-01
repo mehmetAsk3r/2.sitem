@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "name": "Finansal Özgürlük Koçu",
+    "description": "React JS ile geliştirilmiş sade bir tasarım.",
+    "tags": [
+      "react",
+      "styledComponents",
+      "css"
+    ],
+    "demo": "https://thefinanciallyfreeme.netlify.app/",
+    "github": "https://github.com/mehmetAsk3r/ilk-web-sitem"
+  },
+  {
+    "id": 2,
+    "name": "Foodtrack — Restoran Yönetim Sistemi",
+    "description": "Next.js ile geliştirilmiş restoran rezervasyon ve yemek siparişi sistemi.",
+    "tags": [
+      "nextjs",
+      "react",
+      "restaurant",
+      "booking"
+    ],
+    "demo": "https://foodtra.netlify.app/",
+    "github": ""
+  },
+  {
+    "id": 3,
+    "name": "FoodTrack Şipşak",
+    "description": "Gerçek zamanlı sipariş yönetimi ve Stripe ödemeleri içeren uçtan uca yemek siparişi platformu.",
+    "tags": [
+      "nextjs",
+      "nodejs",
+      "mongodb",
+      "stripe"
+    ],
+    "demo": "https://foodtrack-frontend.vercel.app/",
+    "github": ""
+  }
+]

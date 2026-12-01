@@ -1,11 +1,31 @@
 # robots.txt - mehmetasker.com
-# https://www.robotstxt.org/robotstxt.html
+# Arama motorları ve yapay zekâ tarayıcıları sitenin tamamını okuyabilir.
 
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://mehmetasker.com/sitemap.xml
+User-agent: GPTBot
+Allow: /
 
-# Crawl-delay for respectful crawling
-Crawl-delay: 1
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://mehmetasker.com/sitemap.xml

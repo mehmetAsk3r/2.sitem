@@ -22,3 +22,6 @@ bo-backend/out/
 
 # Local Netlify folder
 .netlify
+
+# superpowers çalışma alanı
+.superpowers/

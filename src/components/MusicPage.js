@@ -312,7 +312,7 @@ const MusicPage = () => {
           )}
         </TrackList>
 
-        <AnaTitle text={tab === 'Music' ? 'MUSIC' : 'PODCAST'} top="10%" right="20%" />
+        <AnaTitle text={tab === 'Music' ? 'MÜZİK' : 'PODCAST'} top="10%" right="20%" />
       </Box>
 
       {/* Gizli audio elementi */}

@@ -11,7 +11,7 @@ import SocialIcons from '../subComponents/SocialIcons';
 import { CasinoChip } from './AllSvgs';
 import Card from '../subComponents/Card';
 import { fetchProjects } from '../config/api';
-import {Work} from "../data/WorkData"
+import Work from "../content/works.json"
 
 
 
@@ -91,7 +91,7 @@ const WorkPage = () => {
           })));
         }
       })
-      .catch(() => {}); // fallback: WorkData
+      .catch(() => {}); // fallback: src/content/works.json
   }, []);
 
   const ref = useRef(null)
@@ -132,7 +132,7 @@ const WorkPage = () => {
         <CasinoChip width={80} height={80} fill={DarkTheme.text}/>
         </Rotate>
 
-        <AnaTitle text="WORK" top='10%' right="20%" />
+        <AnaTitle text="PROJELER" top='10%' right="20%" />
       </Box>
 
       
