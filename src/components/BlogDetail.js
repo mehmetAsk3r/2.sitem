@@ -351,7 +351,7 @@ const BlogDetail = () => {
           <PowerButton />
           <SocialIcon />
           <BlogContainer>
-            <NotFound>Yükleniyor...</NotFound>
+            <NotFound>Loading...</NotFound>
           </BlogContainer>
         </Container>
       </MainContainer>
@@ -370,7 +370,7 @@ const BlogDetail = () => {
           <PowerButton />
           <SocialIcon />
           <BlogContainer>
-            <NotFound>Blog bulunamadı!</NotFound>
+            <NotFound>Post not found!</NotFound>
           </BlogContainer>
         </Container>
       </MainContainer>
@@ -393,7 +393,7 @@ const BlogDetail = () => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
-          ← Geri Dön
+          ← Back
         </BackButton>
 
         <BlogContainer>
@@ -419,14 +419,14 @@ const BlogDetail = () => {
             )}
 
             <CommentsSection>
-              <CommentTitle>Yorumlar ({comments.length})</CommentTitle>
+              <CommentTitle>Comments ({comments.length})</CommentTitle>
               {comments.length === 0 && (
-                <CommentText style={{ opacity: 0.4 }}>Henüz yorum yok. İlk yorumu sen yaz!</CommentText>
+                <CommentText style={{ opacity: 0.4 }}>No comments yet. Be the first to comment!</CommentText>
               )}
               {comments.map((c) => (
                 <CommentItem key={c.id}>
                   <CommentAuthor>{c.authorName}</CommentAuthor>
-                  <CommentDate>{new Date(c.createdAt).toLocaleDateString('tr-TR')}</CommentDate>
+                  <CommentDate>{new Date(c.createdAt).toLocaleDateString('en-US')}</CommentDate>
                   <CommentText>{c.content}</CommentText>
                 </CommentItem>
               ))}
@@ -438,7 +438,7 @@ const BlogDetail = () => {
                 setCommentMsg(null);
                 try {
                   await createComment({ postId: id, authorName: commentName.trim(), authorEmail: commentEmail.trim(), content: commentText.trim() });
-                  setCommentMsg({ text: 'Yorumunuz incelemeye alındı, teşekkürler!', success: true });
+                  setCommentMsg({ text: 'Your comment is awaiting review, thank you!', success: true });
                   setCommentName(''); setCommentEmail(''); setCommentText('');
                 } catch (err) {
                   setCommentMsg({ text: err.message, success: false });
@@ -446,15 +446,15 @@ const BlogDetail = () => {
                   setCommentSubmitting(false);
                 }
               }}>
-                <CommentTitle style={{ marginBottom: 0 }}>Yorum Yaz</CommentTitle>
+                <CommentTitle style={{ marginBottom: 0 }}>Leave a Comment</CommentTitle>
                 <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <CommentInput style={{ flex: 1, minWidth: 140 }} placeholder="Adınız *" value={commentName} onChange={(e) => setCommentName(e.target.value)} required />
-                  <CommentInput style={{ flex: 1, minWidth: 140 }} type="email" placeholder="E-posta *" value={commentEmail} onChange={(e) => setCommentEmail(e.target.value)} required />
+                  <CommentInput style={{ flex: 1, minWidth: 140 }} placeholder="Your name *" value={commentName} onChange={(e) => setCommentName(e.target.value)} required />
+                  <CommentInput style={{ flex: 1, minWidth: 140 }} type="email" placeholder="Email *" value={commentEmail} onChange={(e) => setCommentEmail(e.target.value)} required />
                 </div>
-                <CommentTextarea placeholder="Yorumunuz *" value={commentText} onChange={(e) => setCommentText(e.target.value)} required />
+                <CommentTextarea placeholder="Your comment *" value={commentText} onChange={(e) => setCommentText(e.target.value)} required />
                 {commentMsg && <CommentMsg success={commentMsg.success}>{commentMsg.text}</CommentMsg>}
                 <CommentSubmitBtn type="submit" disabled={commentSubmitting}>
-                  {commentSubmitting ? 'Gönderiliyor...' : 'Gönder'}
+                  {commentSubmitting ? 'Sending...' : 'Send'}
                 </CommentSubmitBtn>
               </CommentForm>
             </CommentsSection>

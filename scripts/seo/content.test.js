@@ -12,7 +12,7 @@ const SAME_AS = [
 test("profile has fixed identity", () => {
   const { profile } = loadContent();
   assert.equal(profile.name, "Mehmet Aşker");
-  assert.equal(profile.jobTitle, "Yazılım Geliştirici");
+  assert.equal(profile.jobTitle, "Software Developer");
   assert.ok(profile.alternateName.includes("Mehmet Asker"));
   assert.deepEqual(profile.sameAs, SAME_AS);
   assert.ok(profile.tagline.trim().length > 0);
@@ -47,11 +47,12 @@ test("works are valid", () => {
 });
 
 test("no forbidden titles", () => {
-  assert.doesNotMatch(JSON.stringify(loadContent()), /MLM|Yaşam Koçu|Agile Coach/);
+  assert.doesNotMatch(JSON.stringify(loadContent()), /MLM|multi-level|Yaşam Koç|Agile Coach|Yazılım Geliştirici/);
 });
 
 test("manifest carries the single identity", () => {
   const manifest = require("../../public/manifest.json");
   assert.doesNotMatch(JSON.stringify(manifest), /MLM|Yaşam Koç|Agile Coach/);
+  assert.equal(manifest.lang, "en");
   assert.match(manifest.name, /Mehmet Aşker/);
 });

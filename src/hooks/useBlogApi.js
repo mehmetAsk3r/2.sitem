@@ -7,7 +7,7 @@ const mapPost = (p) => ({
   name: p.title,
   tags: p.tags ? p.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
   date: p.publishedAt
-    ? new Date(p.publishedAt).toLocaleDateString("tr-TR", {
+    ? new Date(p.publishedAt).toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",

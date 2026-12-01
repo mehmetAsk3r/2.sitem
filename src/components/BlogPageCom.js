@@ -266,9 +266,9 @@ const BlogPageCom = ({ blog }) => {
           <Footer>
             <MetaInfo>
               <DateText>📅 {date}</DateText>
-              <ReadTime>⏱ {readMin} dk okuma</ReadTime>
+              <ReadTime>⏱ {readMin} min read</ReadTime>
             </MetaInfo>
-            <ReadMore>Devamını Oku →</ReadMore>
+            <ReadMore>Read More →</ReadMore>
           </Footer>
         </CardBody>
       </Box>

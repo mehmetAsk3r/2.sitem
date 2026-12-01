@@ -10,13 +10,13 @@ const desc = (s) => truncate(stripHtml(s), 160);
 const ctx = (o) => ({ "@context": "https://schema.org", ...o });
 
 const NAV = [
-  ["/", "Ana Sayfa"],
-  ["/about", "Hakkımda"],
+  ["/", "Home"],
+  ["/about", "About"],
   ["/blog", "Blog"],
-  ["/work", "Projeler"],
-  ["/skills", "Yeteneklerim"],
-  ["/services", "Hizmetler"],
-  ["/music", "Müzik ve Podcast"],
+  ["/work", "Work"],
+  ["/skills", "My Skills"],
+  ["/services", "Services"],
+  ["/music", "Music & Podcast"],
 ];
 
 function person(profile) {
@@ -59,7 +59,7 @@ function buildPages({ profile, blogs, works }) {
   const latest = blogs.map((b) => b.datePublished).sort().pop() || today;
   const page = (o) => ({ lastmod: today, ...o, body: frame(profile, o.body) });
   const webPage = (path, name, description) =>
-    ctx({ "@type": "WebPage", "@id": `${url(path)}#webpage`, url: url(path), name, description, inLanguage: "tr-TR", isPartOf: { "@id": WEBSITE_ID }, about: ref });
+    ctx({ "@type": "WebPage", "@id": `${url(path)}#webpage`, url: url(path), name, description, inLanguage: "en-US", isPartOf: { "@id": WEBSITE_ID }, about: ref });
 
   const homeDesc = desc(`${profile.name} — ${profile.jobTitle}. ${profile.tagline} ${profile.bio}`);
   const pages = [
@@ -68,28 +68,28 @@ function buildPages({ profile, blogs, works }) {
       title: `${profile.name} | ${profile.jobTitle}`,
       description: homeDesc,
       jsonLd: [
-        ctx({ "@type": "WebSite", "@id": WEBSITE_ID, url: `${SITE}/`, name: profile.name, inLanguage: "tr-TR", publisher: ref }),
+        ctx({ "@type": "WebSite", "@id": WEBSITE_ID, url: `${SITE}/`, name: profile.name, inLanguage: "en-US", publisher: ref }),
         ctx(P),
       ],
       body:
         `<h1>${e(profile.name)}</h1><p><strong>${e(profile.jobTitle)}</strong> — ${e(profile.tagline)}</p>` +
         paragraphs(profile.bio) +
-        `<h2>Son yazılar</h2><ul>${blogs.map(blogItem).join("")}</ul>` +
-        `<h2>Projeler</h2><ul>${works.map((w) => `<li><a href="/work">${e(w.name)}</a> — ${e(w.description)}</li>`).join("")}</ul>`,
+        `<h2>Latest posts</h2><ul>${blogs.map(blogItem).join("")}</ul>` +
+        `<h2>Work</h2><ul>${works.map((w) => `<li><a href="/work">${e(w.name)}</a> — ${e(w.description)}</li>`).join("")}</ul>`,
     }),
     page({
       path: "/about", theme: "dark",
-      title: `Hakkımda | ${profile.name}`,
+      title: `About | ${profile.name}`,
       description: desc(profile.bio),
-      jsonLd: [ctx({ "@type": "ProfilePage", url: url("/about"), name: `Hakkımda | ${profile.name}`, inLanguage: "tr-TR", mainEntity: P })],
-      body: `<h1>Hakkımda</h1><p><strong>${e(profile.name)}</strong> — ${e(profile.jobTitle)}</p>${paragraphs(profile.bio)}`,
+      jsonLd: [ctx({ "@type": "ProfilePage", url: url("/about"), name: `About | ${profile.name}`, inLanguage: "en-US", mainEntity: P })],
+      body: `<h1>About</h1><p><strong>${e(profile.name)}</strong> — ${e(profile.jobTitle)}</p>${paragraphs(profile.bio)}`,
     }),
     page({
       path: "/blog", theme: "light", lastmod: latest,
       title: `Blog | ${profile.name}`,
-      description: desc(`${profile.name} blogu: ${blogs.map((b) => b.name).join(", ")}.`),
+      description: desc(`Blog posts by ${profile.name}: ${blogs.map((b) => b.name).join(", ")}.`),
       jsonLd: [ctx({
-        "@type": "Blog", url: url("/blog"), name: `${profile.name} Blog`, inLanguage: "tr-TR", author: ref,
+        "@type": "Blog", url: url("/blog"), name: `${profile.name} Blog`, inLanguage: "en-US", author: ref,
         blogPost: blogs.map((b) => ({ "@type": "BlogPosting", headline: b.name, url: url(`/blog/${b.id}`), datePublished: b.datePublished })),
       })],
       body: `<h1>Blog</h1><ul>${blogs.map(blogItem).join("")}</ul>`,
@@ -102,13 +102,14 @@ function buildPages({ profile, blogs, works }) {
         ctx({
           "@type": "BlogPosting", "@id": `${url(`/blog/${b.id}`)}#post`, headline: b.name, description: desc(b.summary),
           url: url(`/blog/${b.id}`), mainEntityOfPage: url(`/blog/${b.id}`), datePublished: b.datePublished,
-          inLanguage: "tr-TR", keywords: b.tags.join(", "), author: ref, publisher: ref,
-          ...(b.imgSrc ? { image: b.imgSrc } : {}),
+          inLanguage: "en-US", keywords: b.tags.join(", "), author: ref, publisher: ref,
+          // Yalnızca sitenin kendi görseli: dış kaynaklı yer tutucu Google sonuçlarında yanlış görsel gösterirdi.
+          ...(b.imgSrc && (b.imgSrc.startsWith("/") || b.imgSrc.startsWith(`${SITE}/`)) ? { image: b.imgSrc.startsWith("/") ? `${SITE}${b.imgSrc}` : b.imgSrc } : {}),
         }),
         ctx({
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${SITE}/` },
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
             { "@type": "ListItem", position: 2, name: "Blog", item: url("/blog") },
             { "@type": "ListItem", position: 3, name: b.name, item: url(`/blog/${b.id}`) },
           ],
@@ -118,14 +119,14 @@ function buildPages({ profile, blogs, works }) {
         `<article><h1>${e(b.name)}</h1>` +
         `<p>${e(profile.name)} · <time datetime="${e(b.datePublished)}">${e(b.date)}</time> · ${e(b.tags.join(", "))}</p>` +
         `<p><em>${e(b.summary)}</em></p>${b.description}</article>` +
-        `<p><a href="/blog">← Tüm yazılar</a></p>`,
+        `<p><a href="/blog">← All posts</a></p>`,
     })),
     page({
       path: "/work", theme: "dark",
-      title: `Projeler | ${profile.name}`,
-      description: desc(`${profile.name} projeleri: ${works.map((w) => w.name).join(", ")}.`),
+      title: `Work | ${profile.name}`,
+      description: desc(`Projects by ${profile.name}: ${works.map((w) => w.name).join(", ")}.`),
       jsonLd: [
-        ctx({ "@type": "CollectionPage", url: url("/work"), name: `Projeler | ${profile.name}`, inLanguage: "tr-TR", about: ref }),
+        ctx({ "@type": "CollectionPage", url: url("/work"), name: `Work | ${profile.name}`, inLanguage: "en-US", about: ref }),
         ctx({
           "@type": "ItemList",
           itemListElement: works.map((w, i) => ({
@@ -140,37 +141,37 @@ function buildPages({ profile, blogs, works }) {
         }),
       ],
       body:
-        `<h1>Projeler</h1><ul>` +
+        `<h1>Work</h1><ul>` +
         works.map((w) =>
           `<li><article><h2>${e(w.name)}</h2><p>${e(w.description)}</p><p>${e(w.tags.join(", "))}</p>` +
-          (w.demo ? `<p><a href="${e(w.demo)}">Canlı demo</a></p>` : "") +
-          (w.github ? `<p><a href="${e(w.github)}">Kaynak kod (GitHub)</a></p>` : "") +
+          (w.demo ? `<p><a href="${e(w.demo)}">Live demo</a></p>` : "") +
+          (w.github ? `<p><a href="${e(w.github)}">Source code (GitHub)</a></p>` : "") +
           `</article></li>`).join("") +
         `</ul>`,
     }),
     page({
       path: "/skills", theme: "light",
-      title: `Yeteneklerim | ${profile.name}`,
-      description: desc(`${profile.name} yetenekleri ve hizmetleri; randevu alma ve bülten aboneliği.`),
-      jsonLd: [webPage("/skills", `Yeteneklerim | ${profile.name}`, `${profile.name} yetenekleri.`)],
+      title: `My Skills | ${profile.name}`,
+      description: desc(`Skills and services of ${profile.name}: book an appointment or subscribe to the newsletter.`),
+      jsonLd: [webPage("/skills", `My Skills | ${profile.name}`, `Skills of ${profile.name}.`)],
       body:
-        `<h1>Yeteneklerim</h1><p>${e(profile.name)}, ${e(profile.jobTitle.toLocaleLowerCase("tr"))} olarak web uygulamaları geliştiriyor. ` +
-        `Projelerde kullandığı teknolojiler: ${e([...new Set(works.flatMap((w) => w.tags))].join(", "))}.</p>` +
-        `<p>Bu sayfadan hizmetler için randevu alabilir ve bültene abone olabilirsiniz.</p>`,
+        `<h1>My Skills</h1><p>${e(profile.name)} is a ${e(profile.jobTitle.toLowerCase())} building web applications. ` +
+        `Technologies used in projects: ${e([...new Set(works.flatMap((w) => w.tags))].join(", "))}.</p>` +
+        `<p>On this page you can book an appointment for a service and subscribe to the newsletter.</p>`,
     }),
     page({
       path: "/services", theme: "dark",
-      title: `Hizmetler | ${profile.name}`,
-      description: desc(`${profile.name} hizmetleri ve randevu alma sayfası.`),
-      jsonLd: [webPage("/services", `Hizmetler | ${profile.name}`, `${profile.name} hizmetleri ve randevu.`)],
-      body: `<h1>Hizmetler</h1><p>${e(profile.name)} tarafından sunulan hizmetleri inceleyip uygun bir gün ve saat için randevu alabilirsiniz.</p>`,
+      title: `Services | ${profile.name}`,
+      description: desc(`Services offered by ${profile.name} and appointment booking.`),
+      jsonLd: [webPage("/services", `Services | ${profile.name}`, `Services and appointments with ${profile.name}.`)],
+      body: `<h1>Services</h1><p>Browse the services offered by ${e(profile.name)} and book an appointment at a convenient day and time.</p>`,
     }),
     page({
       path: "/music", theme: "dark",
-      title: `Müzik ve Podcast | ${profile.name}`,
-      description: desc(`${profile.name} müzik ve podcast listesi.`),
-      jsonLd: [webPage("/music", `Müzik ve Podcast | ${profile.name}`, `${profile.name} müzik ve podcast listesi.`)],
-      body: `<h1>Müzik ve Podcast</h1><p>${e(profile.name)}'in dinlediği ve paylaştığı müzikler ile podcast bölümleri.</p>`,
+      title: `Music & Podcast | ${profile.name}`,
+      description: desc(`Music and podcast list by ${profile.name}.`),
+      jsonLd: [webPage("/music", `Music & Podcast | ${profile.name}`, `Music and podcast list by ${profile.name}.`)],
+      body: `<h1>Music &amp; Podcast</h1><p>Music and podcast episodes that ${e(profile.name)} listens to and shares.</p>`,
     }),
   ];
   return pages;

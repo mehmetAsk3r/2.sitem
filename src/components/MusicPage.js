@@ -268,15 +268,15 @@ const MusicPage = () => {
         <CellComponent theme='dark' />
 
         <TabRow>
-          <Tab active={tab === 'Music'} onClick={() => setTab('Music')}>Müzik</Tab>
+          <Tab active={tab === 'Music'} onClick={() => setTab('Music')}>Music</Tab>
           <Tab active={tab === 'Podcast'} onClick={() => setTab('Podcast')}>Podcast</Tab>
         </TabRow>
 
         <TrackList>
           {loading ? (
-            <EmptyMsg>Yükleniyor...</EmptyMsg>
+            <EmptyMsg>Loading...</EmptyMsg>
           ) : tracks.length === 0 ? (
-            <EmptyMsg>Henüz {tab === 'Music' ? 'müzik' : 'podcast'} yok.</EmptyMsg>
+            <EmptyMsg>No {tab === 'Music' ? 'music' : 'podcasts'} yet.</EmptyMsg>
           ) : (
             tracks.map((t) => (
               <TrackCard
@@ -298,7 +298,7 @@ const MusicPage = () => {
                   <TrackTitle>{t.title}</TrackTitle>
                   <TrackMeta>
                     {t.artist && `${t.artist} · `}
-                    {t.type === 'Podcast' && t.episodeNumber ? `Bölüm ${t.episodeNumber}` : ''}
+                    {t.type === 'Podcast' && t.episodeNumber ? `Episode ${t.episodeNumber}` : ''}
                   </TrackMeta>
                 </TrackInfo>
                 <Duration>{fmt(t.durationSeconds)}</Duration>
@@ -312,7 +312,7 @@ const MusicPage = () => {
           )}
         </TrackList>
 
-        <AnaTitle text={tab === 'Music' ? 'MÜZİK' : 'PODCAST'} top="10%" right="20%" />
+        <AnaTitle text={tab === 'Music' ? 'MUSIC' : 'PODCAST'} top="10%" right="20%" />
       </Box>
 
       {/* Gizli audio elementi */}

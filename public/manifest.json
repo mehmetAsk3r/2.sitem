@@ -1,8 +1,8 @@
 {
   "short_name": "Mehmet Aşker",
-  "name": "Mehmet Aşker | Yazılım Geliştirici",
-  "description": "Mehmet Aşker — Yazılım Geliştirici. Blog yazıları, projeler ve iletişim.",
-  "lang": "tr",
+  "name": "Mehmet Aşker | Software Developer",
+  "description": "Mehmet Aşker — Software Developer. Blog posts, projects and contact.",
+  "lang": "en",
   "icons": [
     {
       "src": "favicon.svg",

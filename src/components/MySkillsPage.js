@@ -298,7 +298,7 @@ const MySkillsPage = () => {
 
   const handleSubmit = async () => {
     if (!name.trim() || !email.trim() || !phone.trim() || !chosenSlot) {
-      setError('Lütfen tüm alanları doldurun.');
+      setError('Please fill in all fields.');
       return;
     }
     setError('');
@@ -313,7 +313,7 @@ const MySkillsPage = () => {
         scheduledAt,
         durationMinutes: selected.durationMinutes ?? 60,
       });
-      setSuccessMsg(result.message || 'Randevunuz alındı!');
+      setSuccessMsg(result.message || 'Your appointment is booked!');
       setStep('success');
     } catch (e) {
       setError(e.message);
@@ -348,14 +348,14 @@ const MySkillsPage = () => {
                   <Price>{svc.price} {svc.currency || 'EUR'}</Price>
                   {svc.durationMinutes && <PriceSub>/ {svc.durationMinutes} dk</PriceSub>}
                 </PriceRow>
-                <BookBtn onClick={() => openModal(svc)}>Randevu Al</BookBtn>
+                <BookBtn onClick={() => openModal(svc)}>Book Now</BookBtn>
               </ServiceCard>
             ))}
           </Grid>
         )}
 
         <InfoNote style={{ marginTop: '2rem' }}>
-          Pazartesi – Cuma · 09:00 – 20:00 · 7/24 mesaj bırakabilirsiniz
+          Monday – Friday · 09:00 – 20:00 · You can leave a message 24/7
         </InfoNote>
 
         {/* Newsletter Signup */}
@@ -364,14 +364,14 @@ const MySkillsPage = () => {
           alignItems: 'center', gap: '0.6rem', width: '100%', maxWidth: 400,
         }}>
           <p style={{ color: 'rgba(0,0,0,0.5)', fontSize: '0.8rem', margin: 0, textAlign: 'center' }}>
-            Güncellemelerden haberdar ol — bültene abone ol
+            Stay up to date — subscribe to the newsletter
           </p>
           <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
             <input
               type="email"
               value={subEmail}
               onChange={e => setSubEmail(e.target.value)}
-              placeholder="E-posta adresiniz"
+              placeholder="Your email address"
               style={{
                 flex: 1, padding: '0.55rem 0.9rem', borderRadius: '8px',
                 border: '1.5px solid rgba(0,0,0,0.2)', background: '#fff',
@@ -385,7 +385,7 @@ const MySkillsPage = () => {
                 setSubLoading(true); setSubMsg('');
                 try {
                   const res = await subscribeNewsletter(subEmail.trim());
-                  setSubMsg(res.message || 'Abone oldunuz!');
+                  setSubMsg(res.message || 'You are subscribed!');
                   setSubEmail('');
                 } catch (e) {
                   setSubMsg(e.message);
@@ -400,17 +400,17 @@ const MySkillsPage = () => {
                 opacity: subLoading || !subEmail.trim() ? 0.5 : 1,
               }}
             >
-              {subLoading ? '...' : 'Abone Ol'}
+              {subLoading ? '...' : 'Subscribe'}
             </button>
           </div>
           {subMsg && (
-            <p style={{ color: subMsg.includes('Hata') || subMsg.includes('başarısız') ? '#c0392b' : '#2a8a4a', fontSize: '0.78rem', margin: 0 }}>
+            <p style={{ color: subMsg.includes('Error') || subMsg.includes('failed') ? '#c0392b' : '#2a8a4a', fontSize: '0.78rem', margin: 0 }}>
               {subMsg}
             </p>
           )}
         </div>
 
-        <AnaTitle text="Yeteneklerim" top="80%" right="30%" />
+        <AnaTitle text="My Skills" top="80%" right="30%" />
       </Box>
 
       <AnimatePresence>
@@ -429,42 +429,42 @@ const MySkillsPage = () => {
               {step === 'success' ? (
                 <SuccessBox initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                   <div style={{ fontSize: '2.5rem' }}>✅</div>
-                  <h3>Randevunuz Alındı!</h3>
+                  <h3>Appointment Booked!</h3>
                   <p>{successMsg}</p>
                   <BookBtn style={{ marginTop: '1.5rem', background: 'white', color: '#1a1a2e' }} onClick={closeModal}>
-                    Kapat
+                    Close
                   </BookBtn>
                 </SuccessBox>
               ) : (
                 <>
-                  <ModalTitle>Randevu Al — {selected.title}</ModalTitle>
+                  <ModalTitle>Book an Appointment — {selected.title}</ModalTitle>
                   <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.88rem' }}>
                     {selected.price} {selected.currency || 'EUR'}
                     {selected.durationMinutes && ` · ${selected.durationMinutes} dk`}
                   </div>
                   <Label>
-                    Adınız Soyadınız
+                    Full Name
                     <Input value={name} onChange={e => setName(e.target.value)} placeholder="Mehmet Asker" />
                   </Label>
                   <Label>
-                    E-posta
+                    Email
                     <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="ornek@email.com" />
                   </Label>
                   <Label>
-                    Telefon Numarası
+                    Phone Number
                     <Input type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="+90 555 000 00 00" />
                   </Label>
                   <Label>
-                    Tarih Seçin
+                    Select a Date
                     <Input type="date" value={date} min={today} onChange={e => handleDateChange(e.target.value)} />
                   </Label>
                   {date && (
                     <div>
-                      <Label as="p" style={{ marginBottom: '0.6rem' }}>Müsait Saatler</Label>
+                      <Label as="p" style={{ marginBottom: '0.6rem' }}>Available Times</Label>
                       {slotsLoading ? (
-                        <NoSlots>Yükleniyor...</NoSlots>
+                        <NoSlots>Loading...</NoSlots>
                       ) : slots.length === 0 ? (
-                        <NoSlots>Bu tarihte müsait saat yok.</NoSlots>
+                        <NoSlots>No available times on this date.</NoSlots>
                       ) : (
                         <SlotGrid>
                           {slots.map(slot => (
@@ -478,9 +478,9 @@ const MySkillsPage = () => {
                   )}
                   {error && <ErrorMsg>{error}</ErrorMsg>}
                   <ModalActions>
-                    <CancelBtn onClick={closeModal}>İptal</CancelBtn>
+                    <CancelBtn onClick={closeModal}>Cancel</CancelBtn>
                     <ConfirmBtn onClick={handleSubmit} disabled={submitting || !chosenSlot || !name || !email || !phone}>
-                      {submitting ? 'Gönderiliyor...' : 'Randevuyu Onayla'}
+                      {submitting ? 'Sending...' : 'Confirm Appointment'}
                     </ConfirmBtn>
                   </ModalActions>
                 </>
