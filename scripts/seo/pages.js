@@ -103,7 +103,8 @@ function buildPages({ profile, blogs, works }) {
           "@type": "BlogPosting", "@id": `${url(`/blog/${b.id}`)}#post`, headline: b.name, description: desc(b.summary),
           url: url(`/blog/${b.id}`), mainEntityOfPage: url(`/blog/${b.id}`), datePublished: b.datePublished,
           inLanguage: "en-US", keywords: b.tags.join(", "), author: ref, publisher: ref,
-          ...(b.imgSrc ? { image: b.imgSrc } : {}),
+          // Yalnızca sitenin kendi görseli: dış kaynaklı yer tutucu Google sonuçlarında yanlış görsel gösterirdi.
+          ...(b.imgSrc && (b.imgSrc.startsWith("/") || b.imgSrc.startsWith(`${SITE}/`)) ? { image: b.imgSrc.startsWith("/") ? `${SITE}${b.imgSrc}` : b.imgSrc } : {}),
         }),
         ctx({
           "@type": "BreadcrumbList",

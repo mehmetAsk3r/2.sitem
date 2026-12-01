@@ -60,3 +60,10 @@ test("titles and descriptions", () => {
     assert.ok(p.theme === "light" || p.theme === "dark");
   }
 });
+
+test("blog posting image only from own site", () => {
+  for (const b of content.blogs) {
+    const post = findType(byPath[`/blog/${b.id}`], "BlogPosting");
+    if (post.image !== undefined) assert.ok(post.image.startsWith(`${SITE}/`), post.image);
+  }
+});
