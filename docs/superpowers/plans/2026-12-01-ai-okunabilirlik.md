@@ -54,7 +54,7 @@
 
 ---
 
-### Görev 1: Türkçe tek içerik kaynağı
+### Task 1: Türkçe tek içerik kaynağı
 
 **Files:**
 - Create: `src/content/profile.json`, `src/content/blogs.json`, `src/content/works.json`, `scripts/seo/content.js`, `scripts/seo/content.test.js`
@@ -80,7 +80,7 @@
 - [ ] **Step 6: Doğrula** — `npm run test:seo` → PASS. `npm run build` → "Compiled successfully" (uyarılar kabul).
 - [ ] **Step 7: Commit** — `git commit -m "feat(content): Türkçe tek içerik kaynağı (src/content)"`
 
-### Görev 2: Arayüz metinleri Türkçe
+### Task 2: Arayüz metinleri Türkçe
 
 **Files:**
 - Modify: `src/components/Main.js:229-352`, `src/components/Profil.js:143-145`, `AnaTitle` çağrıları: `AboutPage.js:158`, `MySkillsPage.js:413`, `WorkPage.js:135`, `MusicPage.js:315`
@@ -94,7 +94,7 @@ Eşleme: `click here` → `tıkla` · `Contact` → `İletişim` · `Work` / `WO
 - [ ] **Step 3: Görsel kontrol** — `npm start`, ana sayfada uzun Türkçe etiketlerin ("Yeteneklerim", "İletişim") taşmadığını 1440 px ve 390 px genişlikte gör.
 - [ ] **Step 4: Commit** — `git commit -m "feat(ui): arayüz metinleri Türkçe"`
 
-### Görev 3: `index.html` şablonu
+### Task 3: `index.html` şablonu
 
 **Files:**
 - Modify: `public/index.html`
@@ -110,7 +110,7 @@ Değişiklikler:
 - [ ] **Step 2: Doğrula** — `npm run build`, ardından `grep -c "seo:head" build/index.html` → `1`. `grep -c "noscript\|MLM" build/index.html` → `0`.
 - [ ] **Step 3: Commit** — `git commit -m "chore(html): sayfa başı şablonu sadeleşti, seo işareti"`
 
-### Görev 4: Sayfa üretimi ve yerleştirme
+### Task 4: Sayfa üretimi ve yerleştirme
 
 **Files:**
 - Create: `scripts/seo/escape.js`, `scripts/seo/pages.js`, `scripts/seo/render.js`, `scripts/seo/pages.test.js`, `scripts/seo/render.test.js`
@@ -160,7 +160,7 @@ Sayfalar ve JSON-LD:
 - [ ] **Step 4: Çalıştır** — `npm run test:seo` → PASS.
 - [ ] **Step 5: Commit** — `git commit -m "feat(seo): sayfa başına içerik, meta ve JSON-LD üretimi"`
 
-### Görev 5: Keşif dosyaları
+### Task 5: Keşif dosyaları
 
 **Files:**
 - Create: `scripts/seo/discovery.js`, `scripts/seo/discovery.test.js`
@@ -185,7 +185,7 @@ Sayfalar ve JSON-LD:
 - [ ] **Step 4: Çalıştır** → PASS.
 - [ ] **Step 5: Commit** — `git commit -m "feat(seo): sitemap, llms.txt, llms-full.txt, robots"`
 
-### Görev 6: Derlemeye bağla ve yerelde uçtan uca doğrula
+### Task 6: Derlemeye bağla ve yerelde uçtan uca doğrula
 
 **Files:**
 - Create: `scripts/prerender.js`
@@ -203,7 +203,7 @@ Sayfalar ve JSON-LD:
 - [ ] **Step 5: İnsan gözüyle sına** — Aynı adresleri tarayıcıda aç. React yüklenince bugünkü site görünmeli, hazır HTML ile React aynı anda görünmemeli, beyaz parlama olmamalı (Review Focus 5). `/blog/1`'den React içinde gezinme ve yenileme çalışmalı.
 - [ ] **Step 6: Commit** — `git commit -m "build: postbuild prerender adımı"`
 
-### Görev 7: Yayın ve canlı doğrulama
+### Task 7: Yayın ve canlı doğrulama
 
 - [ ] **Step 1: ⛔ KULLANICI ONAYI** — "`git push` mehmetasker.com'u yeniden yayınlayacak" diyerek onay iste.
 - [ ] **Step 2:** `git push origin master`. Netlify deploy'u "Published" olana kadar izle. Derleme günlüğünde `prerender: 10 sayfa yazıldı` satırı görünmeli.
