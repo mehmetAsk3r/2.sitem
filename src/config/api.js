@@ -6,6 +6,17 @@ const headers = {
   'X-Site-ID': SITE_ID,
 };
 
+// API yanıt vermezse istek bu sürede iptal edilir; bileşenler yedek içeriğe (src/content) düşer.
+export const API_TIMEOUT_MS = 4000;
+
+function fetch(url, opts = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+  return window
+    .fetch(url, { ...opts, signal: controller.signal })
+    .finally(() => clearTimeout(timer));
+}
+
 export async function fetchAbout() {
   const res = await fetch(`${API_URL}/api/settings/about`, { headers });
   if (!res.ok) return null;
