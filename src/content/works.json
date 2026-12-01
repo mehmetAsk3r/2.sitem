@@ -1,8 +1,8 @@
 [
   {
     "id": 1,
-    "name": "Finansal Özgürlük Koçu",
-    "description": "React JS ile geliştirilmiş sade bir tasarım.",
+    "name": "Financial Freedom Coach",
+    "description": "Simple design built on React JS.",
     "tags": [
       "react",
       "styledComponents",
@@ -13,8 +13,8 @@
   },
   {
     "id": 2,
-    "name": "Foodtrack — Restoran Yönetim Sistemi",
-    "description": "Next.js ile geliştirilmiş restoran rezervasyon ve yemek siparişi sistemi.",
+    "name": "Foodtrack - Restaurant Management System",
+    "description": "Restaurant reservation and food delivery system built with Next.js.",
     "tags": [
       "nextjs",
       "react",
@@ -27,7 +27,7 @@
   {
     "id": 3,
     "name": "FoodTrack Şipşak",
-    "description": "Gerçek zamanlı sipariş yönetimi ve Stripe ödemeleri içeren uçtan uca yemek siparişi platformu.",
+    "description": "Full-stack food delivery platform with real-time order management and Stripe payments.",
     "tags": [
       "nextjs",
       "nodejs",

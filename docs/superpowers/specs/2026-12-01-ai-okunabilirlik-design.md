@@ -68,6 +68,8 @@ Faz 2 kapsamı (API, Docker, VPS, BO), Next.js'e geçiş, görsel tasarım deği
 
 ## Kullanıcı kararları (01.12.2026)
 
+> **GÜNCELLEME (01.12.2026, aynı gün):** Kullanıcı "Siteyi İngilizce yap" dedi. Aşağıdaki 1. ve 2. maddenin yerini şu alır: **unvan "Software Developer", dil İngilizce** (`lang="en"`, `og:locale=en_US`). İçerik kullanıcının asıl İngilizce metinlerine döndü; onaylı düzeltmeler korundu (MLM → "network marketing", blog 3 tekrarı, kırık GitHub bağlantıları). Projede önceden Türkçe olan arayüz bölümleri de (hizmetler, randevu, müzik, yorumlar) İngilizceye çevrildi.
+
 1. **Unvan: "Yazılım Geliştirici".** Meta, JSON-LD `jobTitle`, Hakkında sayfası ve OG başlığı bu tek unvanı kullanır. "MLM Eğitmeni / Yaşam Koçu / Agile Coach" ifadeleri kaldırılır. Biyografideki kariyer geçmişi metin olarak kalabilir.
 2. **Dil: Türkçe.** Gerekçe: paylaşımlar Türkçe olacak. `lang="tr"`, `og:locale=tr_TR`. Bugün İngilizce olan içerik (biyografi, 3 blog yazısı, proje açıklamaları) ve arayüz etiketleri (sayfa başlıkları, menü, butonlar) Türkçeye çevrilir. *Claude'un kararı:* Çeviriyi Claude yapar, kullanıcı metinleri gözden geçirip onaylar. Bot ve insan aynı Türkçe metni görür.
 

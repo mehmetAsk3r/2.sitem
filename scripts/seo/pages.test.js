@@ -22,7 +22,7 @@ test("person identity", () => {
   const person = findType(byPath["/"], "Person");
   assert.equal(person["@id"], "https://mehmetasker.com/#person");
   assert.equal(person.name, "Mehmet Aşker");
-  assert.equal(person.jobTitle, "Yazılım Geliştirici");
+  assert.equal(person.jobTitle, "Software Developer");
   assert.equal(person.sameAs.length, 4);
   assert.ok(findType(byPath["/"], "WebSite"));
   assert.equal(findType(byPath["/about"], "ProfilePage").mainEntity["@id"], person["@id"]);
@@ -53,8 +53,8 @@ test("every body has one h1 and nav to all pages", () => {
 });
 
 test("titles and descriptions", () => {
-  assert.equal(byPath["/"].title, "Mehmet Aşker | Yazılım Geliştirici");
-  assert.equal(byPath["/about"].title, "Hakkımda | Mehmet Aşker");
+  assert.equal(byPath["/"].title, "Mehmet Aşker | Software Developer");
+  assert.equal(byPath["/about"].title, "About | Mehmet Aşker");
   for (const p of pages) {
     assert.ok(p.description.length > 0 && p.description.length <= 160, `${p.path}: ${p.description.length}`);
     assert.ok(p.theme === "light" || p.theme === "dark");

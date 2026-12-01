@@ -301,7 +301,7 @@ const ServicesPage = () => {
 
   const handleSubmit = async () => {
     if (!name.trim() || !email.trim() || !chosenSlot) {
-      setError('Lütfen tüm alanları doldurun.');
+      setError('Please fill in all fields.');
       return;
     }
     setError('');
@@ -315,7 +315,7 @@ const ServicesPage = () => {
         scheduledAt,
         durationMinutes: selected.durationMinutes ?? 60,
       });
-      setSuccessMsg(result.message || 'Randevunuz alındı!');
+      setSuccessMsg(result.message || 'Your appointment is booked!');
       setStep('success');
     } catch (e) {
       setError(e.message);
@@ -333,7 +333,7 @@ const ServicesPage = () => {
         <LogoComponent theme='dark' />
         <PowerButton />
         <SocialIcons theme='dark' />
-        <AnaTitle text="HİZMETLER" top='10%' right="20%" />
+        <AnaTitle text="SERVICES" top='10%' right="20%" />
 
         {loading ? (
           <Grid style={{ marginTop: '8rem' }}>
@@ -359,7 +359,7 @@ const ServicesPage = () => {
                 </PriceRow>
 
                 <BookBtn onClick={() => openModal(svc)}>
-                  Randevu Al
+                  Book Now
                 </BookBtn>
               </ServiceCard>
             ))}
@@ -367,7 +367,7 @@ const ServicesPage = () => {
         )}
 
         <InfoNote style={{ marginTop: '3rem', color: 'rgba(255,255,255,0.25)' }}>
-          Pazartesi – Cuma · 09:00 – 20:00 · 7/24 mesaj bırakabilirsiniz
+          Monday – Friday · 09:00 – 20:00 · You can leave a message 24/7
         </InfoNote>
       </Box>
 
@@ -393,15 +393,15 @@ const ServicesPage = () => {
                   animate={{ opacity: 1, y: 0 }}
                 >
                   <div style={{ fontSize: '2.5rem' }}>✅</div>
-                  <h3>Randevunuz Alındı!</h3>
+                  <h3>Appointment Booked!</h3>
                   <p>{successMsg}</p>
                   <BookBtn style={{ marginTop: '1.5rem' }} onClick={closeModal}>
-                    Kapat
+                    Close
                   </BookBtn>
                 </SuccessBox>
               ) : (
                 <>
-                  <ModalTitle>Randevu Al — {selected.title}</ModalTitle>
+                  <ModalTitle>Book an Appointment — {selected.title}</ModalTitle>
 
                   <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.88rem' }}>
                     {selected.price} {selected.currency || 'EUR'}
@@ -409,7 +409,7 @@ const ServicesPage = () => {
                   </div>
 
                   <Label>
-                    Adınız Soyadınız
+                    Full Name
                     <Input
                       value={name}
                       onChange={e => setName(e.target.value)}
@@ -418,7 +418,7 @@ const ServicesPage = () => {
                   </Label>
 
                   <Label>
-                    E-posta
+                    Email
                     <Input
                       type="email"
                       value={email}
@@ -428,7 +428,7 @@ const ServicesPage = () => {
                   </Label>
 
                   <Label>
-                    Tarih Seçin
+                    Select a Date
                     <Input
                       type="date"
                       value={date}
@@ -440,12 +440,12 @@ const ServicesPage = () => {
                   {date && (
                     <div>
                       <Label as="p" style={{ marginBottom: '0.6rem' }}>
-                        Müsait Saatler
+                        Available Times
                       </Label>
                       {slotsLoading ? (
-                        <NoSlots>Yükleniyor...</NoSlots>
+                        <NoSlots>Loading...</NoSlots>
                       ) : slots.length === 0 ? (
-                        <NoSlots>Bu tarihte müsait saat yok.</NoSlots>
+                        <NoSlots>No available times on this date.</NoSlots>
                       ) : (
                         <SlotGrid>
                           {slots.map(slot => (
@@ -465,12 +465,12 @@ const ServicesPage = () => {
                   {error && <ErrorMsg>{error}</ErrorMsg>}
 
                   <ModalActions>
-                    <CancelBtn onClick={closeModal}>İptal</CancelBtn>
+                    <CancelBtn onClick={closeModal}>Cancel</CancelBtn>
                     <ConfirmBtn
                       onClick={handleSubmit}
                       disabled={submitting || !chosenSlot || !name || !email}
                     >
-                      {submitting ? 'Gönderiliyor...' : 'Randevuyu Onayla'}
+                      {submitting ? 'Sending...' : 'Confirm Appointment'}
                     </ConfirmBtn>
                   </ModalActions>
                 </>

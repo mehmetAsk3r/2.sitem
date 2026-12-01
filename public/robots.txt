@@ -1,5 +1,5 @@
 # robots.txt - mehmetasker.com
-# Arama motorları ve yapay zekâ tarayıcıları sitenin tamamını okuyabilir.
+# Search engines and AI crawlers may read the whole site.
 
 User-agent: *
 Allow: /

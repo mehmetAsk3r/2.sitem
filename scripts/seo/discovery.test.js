@@ -26,7 +26,7 @@ test("sitemap lastmod", () => {
 test("llms.txt shape", () => {
   const txt = buildLlmsTxt(content, pages);
   assert.ok(txt.startsWith("# Mehmet Aşker\n"));
-  assert.ok(txt.includes("Yazılım Geliştirici"));
+  assert.ok(txt.includes("Software Developer"));
   for (const b of content.blogs) assert.ok(txt.includes(`https://mehmetasker.com/blog/${b.id}`));
   assert.ok(txt.includes("https://github.com/mehmetAsk3r"));
 });
@@ -34,6 +34,6 @@ test("llms.txt shape", () => {
 test("llms-full strips html", () => {
   const txt = buildLlmsFullTxt(content);
   assert.doesNotMatch(txt, /<p>|<div|<h3>/);
-  assert.ok(txt.includes("Merhaba! Bugün en sevdiğim projelerimden birini paylaşmak istiyorum."));
+  assert.ok(txt.includes("Hey there! Today I want to share one of my favorite projects with you."));
   assert.ok(txt.includes(content.profile.bio.split("\n")[0]));
 });

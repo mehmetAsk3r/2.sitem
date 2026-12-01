@@ -5,15 +5,15 @@ const { renderPage } = require("./render");
 // CRA'nın küçülttüğü build/index.html biçimi
 const TEMPLATE =
   '<!doctype html><html lang="tr"><head><meta charset="utf-8"/><meta name="seo-head"/>' +
-  '<title>Mehmet Aşker | Yazılım Geliştirici</title></head><body><div id="root"></div>' +
+  '<title>Mehmet Aşker | Software Developer</title></head><body><div id="root"></div>' +
   '<script src="/static/js/main.js"></script></body></html>';
 
 const page = (over = {}) => ({
   path: "/about",
-  title: "Hakkımda | Mehmet Aşker",
-  description: "Mehmet Aşker hakkında.",
-  jsonLd: [{ "@context": "https://schema.org", "@type": "WebPage", name: "Hakkımda" }],
-  body: "<header>Mehmet Aşker</header><main><h1>Hakkımda</h1></main>",
+  title: "About | Mehmet Aşker",
+  description: "About Mehmet Aşker.",
+  jsonLd: [{ "@context": "https://schema.org", "@type": "WebPage", name: "About" }],
+  body: "<header>Mehmet Aşker</header><main><h1>About</h1></main>",
   lastmod: "2026-12-01",
   theme: "dark",
   ...over,
@@ -22,11 +22,11 @@ const page = (over = {}) => ({
 test("renderPage injects head and body", () => {
   const out = renderPage(TEMPLATE, page());
   assert.ok(out.includes('<link rel="canonical" href="https://mehmetasker.com/about">'));
-  assert.ok(out.includes("<title>Hakkımda | Mehmet Aşker</title>"));
+  assert.ok(out.includes("<title>About | Mehmet Aşker</title>"));
   assert.equal((out.match(/<title>/g) || []).length, 1);
   assert.ok(!out.includes("seo-head"));
-  assert.ok(out.includes('<meta property="og:locale" content="tr_TR">'));
-  assert.ok(out.includes('<meta name="description" content="Mehmet Aşker hakkında.">'));
+  assert.ok(out.includes('<meta property="og:locale" content="en_US">'));
+  assert.ok(out.includes('<meta name="description" content="About Mehmet Aşker.">'));
   assert.match(out, /<div id="root">(<div [^>]*>){1,2}<header>/);
   assert.ok(out.includes('<script src="/static/js/main.js"></script>'));
   const ld = out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

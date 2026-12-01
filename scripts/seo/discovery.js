@@ -16,9 +16,9 @@ function buildLlmsTxt({ profile, blogs }, pages) {
     "",
     `> ${profile.name} (${profile.alternateName.join(", ")}) — ${profile.jobTitle}. ${profile.tagline}`,
     "",
-    ...profile.bio.split("\n").filter((p) => p.trim()),
+    ...profile.bio.split("\n").filter((p) => p.trim()).flatMap((p) => [p, ""]),
     "",
-    "## Sayfalar",
+    "## Pages",
     "",
     ...pages.filter((p) => !p.path.startsWith("/blog/")).map((p) => `- [${p.title}](${url(p.path)}): ${p.description}`),
     "",
@@ -26,13 +26,13 @@ function buildLlmsTxt({ profile, blogs }, pages) {
     "",
     ...blogs.map((b) => `- [${b.name}](${url(`/blog/${b.id}`)}): ${b.date}. ${b.summary}`),
     "",
-    "## Profiller",
+    "## Profiles",
     "",
     ...profile.sameAs.map((u) => `- ${u}`),
     "",
     "## Optional",
     "",
-    `- [Tam metin](${SITE}/llms-full.txt): biyografi, bütün blog yazılarının tam metni ve projeler`,
+    `- [Full text](${SITE}/llms-full.txt): biography, the full text of every blog post, and projects`,
     "",
   ];
   return lines.join("\n");
@@ -42,23 +42,23 @@ function buildLlmsFullTxt({ profile, blogs, works }) {
   const parts = [
     `# ${profile.name} — ${profile.jobTitle}`,
     "",
-    `Diğer yazımı: ${profile.alternateName.join(", ")}. Site: ${SITE}/`,
+    `Also written as: ${profile.alternateName.join(", ")}. Website: ${SITE}/`,
     "",
-    "## Hakkımda",
+    "## About",
     "",
     profile.bio,
     "",
-    "## Blog yazıları",
+    "## Blog posts",
     "",
   ];
   for (const b of blogs) {
     parts.push(`### ${b.name}`, "", `${b.date} · ${b.tags.join(", ")} · ${url(`/blog/${b.id}`)}`, "", b.summary, "", stripHtml(b.description), "");
   }
-  parts.push("## Projeler", "");
+  parts.push("## Projects", "");
   for (const w of works) {
-    parts.push(`- ${w.name}: ${w.description}${w.demo ? ` Demo: ${w.demo}` : ""}${w.github ? ` Kaynak: ${w.github}` : ""}`);
+    parts.push(`- ${w.name}: ${w.description}${w.demo ? ` Demo: ${w.demo}` : ""}${w.github ? ` Source: ${w.github}` : ""}`);
   }
-  parts.push("", "## Profiller", "", ...profile.sameAs.map((u) => `- ${u}`), "");
+  parts.push("", "## Profiles", "", ...profile.sameAs.map((u) => `- ${u}`), "");
   return parts.join("\n");
 }
 

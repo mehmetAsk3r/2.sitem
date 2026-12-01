@@ -24,7 +24,7 @@ function head(page, opts) {
     `<meta property="og:url" content="${u}">`,
     `<meta property="og:title" content="${t}">`,
     `<meta property="og:description" content="${d}">`,
-    `<meta property="og:locale" content="tr_TR">`,
+    `<meta property="og:locale" content="en_US">`,
     `<meta property="og:site_name" content="Mehmet Aşker">`,
     `<meta name="twitter:card" content="${opts.ogImage ? "summary_large_image" : "summary"}">`,
     `<meta name="twitter:title" content="${t}">`,

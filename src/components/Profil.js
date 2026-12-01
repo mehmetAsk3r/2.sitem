@@ -141,8 +141,8 @@ const Profil = () => {
     >
       <AltBox>
         <Text>
-          <h1>Merhaba!</h1>
-          <h3>Ben {profile.name}</h3>
+          <h1>Hello!</h1>
+          <h3>I'm {profile.name}</h3>
           <h6>{profile.tagline}</h6>
         </Text>
       </AltBox>
