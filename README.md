@@ -308,8 +308,8 @@ Bu proje kişisel kullanım içindir.
 ## 👨‍💻 Geliştirici
 
 **Aksakallar**
-- GitHub: [@Aksakallar](https://github.com/Aksakallar)
-- Repository: [2.sitem](https://github.com/Aksakallar/2.sitem)
+- GitHub: [@mehmetAsk3r](https://github.com/mehmetAsk3r)
+- Repository: [2.sitem](https://github.com/mehmetAsk3r/2.sitem)
 
 ## 🙏 Teşekkürler
 
