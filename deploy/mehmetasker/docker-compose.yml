@@ -26,7 +26,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__DefaultConnection: "Host=ma_postgres;Port=5432;Database=MehmetAskerDB;Username=ma_admin;Password=${POSTGRES_PASSWORD}"
       Jwt__Secret: ${JWT_SECRET:?JWT_SECRET gerekli}
-      AllowedOrigins__BOPanel: https://panel.mehmetasker.com
+      AllowedOrigins__BOPanel: https://bo.mehmetasker.com
       AllowedOrigins__ReactSite: https://mehmetasker.com
       TZ: Europe/Malta
     depends_on:
