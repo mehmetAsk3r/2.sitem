@@ -6,10 +6,13 @@ const headers = {
   'X-Site-ID': SITE_ID,
 };
 
-// API yanıt vermezse istek bu sürede iptal edilir; bileşenler yedek içeriğe (src/content) düşer.
+// API yanıt vermezse OKUMA isteği bu sürede iptal edilir; bileşenler yedek içeriğe (src/content) düşer.
+// Yazma istekleri (POST vb.) kesilmez: sunucu kaydı yapmışken iptal, kullanıcıyı yeniden göndermeye ve çift kayda iter.
 export const API_TIMEOUT_MS = 4000;
 
 function fetch(url, opts = {}) {
+  const method = (opts.method || 'GET').toUpperCase();
+  if (method !== 'GET') return window.fetch(url, opts);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
   return window

@@ -49,3 +49,9 @@ test("works are valid", () => {
 test("no forbidden titles", () => {
   assert.doesNotMatch(JSON.stringify(loadContent()), /MLM|Yaşam Koçu|Agile Coach/);
 });
+
+test("manifest carries the single identity", () => {
+  const manifest = require("../../public/manifest.json");
+  assert.doesNotMatch(JSON.stringify(manifest), /MLM|Yaşam Koç|Agile Coach/);
+  assert.match(manifest.name, /Mehmet Aşker/);
+});

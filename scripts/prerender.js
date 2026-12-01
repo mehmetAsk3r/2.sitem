@@ -6,6 +6,7 @@ const { loadContent } = require("./seo/content");
 const { buildPages, SITE } = require("./seo/pages");
 const { renderPage } = require("./seo/render");
 const { buildSitemap, buildLlmsTxt, buildLlmsFullTxt } = require("./seo/discovery");
+const { outputFiles } = require("./seo/paths");
 
 const ROOT = path.join(__dirname, "..");
 const BUILD = path.join(ROOT, "build");
@@ -17,9 +18,12 @@ function main() {
   const opts = fs.existsSync(path.join(ROOT, "public", "og-image.jpg")) ? { ogImage: `${SITE}/og-image.jpg` } : {};
 
   for (const page of pages) {
-    const dir = page.path === "/" ? BUILD : path.join(BUILD, ...page.path.split("/").filter(Boolean));
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), renderPage(template, page, opts), "utf8");
+    const html = renderPage(template, page, opts);
+    for (const rel of outputFiles(page.path)) {
+      const file = path.join(BUILD, ...rel.split("/"));
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, html, "utf8");
+    }
   }
   fs.writeFileSync(path.join(BUILD, "sitemap.xml"), buildSitemap(pages), "utf8");
   fs.writeFileSync(path.join(BUILD, "llms.txt"), buildLlmsTxt(content, pages), "utf8");
