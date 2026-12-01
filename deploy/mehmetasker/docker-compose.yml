@@ -1,0 +1,55 @@
+# /opt/mehmetasker — mehmetasker.com BO API + panel + PostgreSQL
+# Gizli değerler .env'den gelir (make-env.sh üretir). Dışarıya port açılmaz; Caddy `web` ağından erişir.
+services:
+  postgres:
+    image: postgres:16
+    container_name: ma_postgres
+    environment:
+      POSTGRES_DB: MehmetAskerDB
+      POSTGRES_USER: ma_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD gerekli}
+    volumes:
+      - ma_postgres_data:/var/lib/postgresql/data
+    networks: [ma_internal]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ma_admin -d MehmetAskerDB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./src/bo-backend
+    image: mehmetasker-api:latest
+    container_name: ma_api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Host=ma_postgres;Port=5432;Database=MehmetAskerDB;Username=ma_admin;Password=${POSTGRES_PASSWORD}"
+      Jwt__Secret: ${JWT_SECRET:?JWT_SECRET gerekli}
+      AllowedOrigins__BOPanel: https://panel.mehmetasker.com
+      AllowedOrigins__ReactSite: https://mehmetasker.com
+      TZ: Europe/Malta
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [ma_internal, web]
+    restart: unless-stopped
+
+  panel:
+    build:
+      context: ./src/panel
+      args:
+        NEXT_PUBLIC_API_URL: https://api.mehmetasker.com
+    image: mehmetasker-panel:latest
+    container_name: ma_panel
+    depends_on: [api]
+    networks: [web]
+    restart: unless-stopped
+
+volumes:
+  ma_postgres_data:
+
+networks:
+  ma_internal:
+  web:
+    external: true
