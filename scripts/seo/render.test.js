@@ -66,3 +66,14 @@ test("writes utf-8", () => {
 test("missing marker fails loudly", () => {
   assert.throws(() => renderPage("<html><head></head><body></body></html>", page()), /seo-head/);
 });
+
+test("prerendered box is hidden from humans until React mounts, revealed later without JS", () => {
+  const out = renderPage(TEMPLATE, page());
+  assert.match(out, /<div id="root"><div class="seo-prerender"/);
+  const style = out.match(/<style>([^<]*seo-prerender[^<]*)<\/style>/);
+  assert.ok(style, "head'de seo-prerender stili yok");
+  assert.match(style[1], /opacity:\s*0/);
+  assert.match(style[1], /animation:[^;}]*3s/);
+  // Metin HTML'de durur: botlar okur.
+  assert.ok(out.includes("<h1>About</h1>"));
+});

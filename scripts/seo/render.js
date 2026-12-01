@@ -33,15 +33,20 @@ function head(page, opts) {
   if (opts.ogImage) {
     tags.push(`<meta property="og:image" content="${e(opts.ogImage)}">`, `<meta name="twitter:image" content="${e(opts.ogImage)}">`);
   }
-  return tags.join("") + page.jsonLd.map(jsonLdScript).join("");
+  const hide =
+    "<style>.seo-prerender>*{opacity:0;animation:seo-show 0s 3s forwards}" +
+    "@keyframes seo-show{to{opacity:1}}</style>";
+  return tags.join("") + hide + page.jsonLd.map(jsonLdScript).join("");
 }
 
 function renderPage(template, page, opts = {}) {
   if (!MARKER.test(template)) throw new Error('şablonda <meta name="seo-head"> işareti yok');
   if (!template.includes(ROOT)) throw new Error(`şablonda ${ROOT} yok`);
   const { bg, fg } = THEMES[page.theme] || THEMES.dark;
+  // Zemin hemen görünür; metin React gelene kadar gizli (insan için ~1 sn'lik sade sayfa parlaması olmasın).
+  // Metin HTML'de durur, botlar okur. JS çalışmazsa 3 sn sonra görünür olur.
   const box =
-    `<div style="min-height:100vh;background:${bg};color:${fg};font-family:'Source Sans Pro',sans-serif;` +
+    `<div class="seo-prerender" style="min-height:100vh;background:${bg};color:${fg};font-family:'Source Sans Pro',sans-serif;` +
     `line-height:1.6;padding:2rem 1.25rem;box-sizing:border-box"><div style="max-width:46rem;margin:0 auto">` +
     `${page.body}</div></div>`;
   return template
